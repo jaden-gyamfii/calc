@@ -7,15 +7,34 @@ file handling are supplied; write your own processing logic and tests.
 from Calculator import add, subtract, multiply, divide
 
 
+
 def process_calculation(operation, a_text, b_text):
-    """Return (status, result, error_code) for one calculation.
+    Op = str(operation).strip()
+    a = str(a_text).strip()
+    b = str(b_text).strip()
 
-    Inputs are strings. Trim whitespace and use the four imported lab functions.
-    Success: ("OK", numeric_result, "").
-    The error_code is empty on success because there is no error to report.
-    Error: ("ERROR", "", error_code).
+    if Op != "add" and Op != "subtract" and Op != "multiply" and Op != "divide":
+        return ("error", None, "UNKNOWN_OPERATION")
+    elif not Valid(a) or not Valid(b):
+        return ("error", None, "INVALID_NUMBER")
+    elif Op == "add":
+        return ("OK", add(float(a), float(b)), None)
+    elif Op == "subtract":
+        return ("OK", subtract(float(a), float(b)), None)
+    elif Op == "multiply":
+        return ("OK", multiply(float(a), float(b)), None)
+    elif Op == "divide":
+        if float(b) == 0:
+            return ("error", None, "DIVISION_BY_ZERO")
+        else:
+            return ("OK", divide(float(a), float(b)), None)
+        
 
-    Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
-    See the brief for the full contract. You may add small helper functions.
-    """
     raise NotImplementedError("Complete process_calculation for the coursework")
+
+def Valid(num):
+    try:
+        float(num)
+        return True
+    except ValueError:
+        return False
