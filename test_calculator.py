@@ -1,4 +1,5 @@
 from Calculator import add, subtract, multiply, divide, CircleArea
+from batch_calculator import process_calculation
 def test_add():
     assert add(2, 3) == 5
 def test_divide():
@@ -18,4 +19,7 @@ def test_divide_uneven():
     # Assert
     assert result == 2.5
 
+def test_unknown():
 
+    result = process_calculation("Test", "2", "3")
+    assert result == ("error", None, "UNKOWN_OPERATION")
