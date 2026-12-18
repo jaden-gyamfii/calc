@@ -16,7 +16,7 @@ submit the final CI run as a separate PDF or screenshot.
 
 ## 1. Starting point and Git review
 
-- Starting commit: [hash before coursework changes]
+- Starting commit: [9ee42ff6a93aad2d85eb905e40d7a6aab6e3edfe]
 - Reused lab files, tests and examples: [identify and acknowledge]
 - Feature branch and PR: [name, URL and saved PR file in evidence/]
 - Self-review: [what you checked in the diff and the outcome]
@@ -26,13 +26,14 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
+- Requirement and retained test: [R2(error handling) test_calculator.pt - test_unknown]
+- Expected result and actual failure: [Expected ("Error", ,"UNKOWN_OPerations) Failed: NotImplementedError: Complete process_calculation for the coursework]
+- Before/fix commits: [1573e989339c9fe2d308152a8599ea68a5db3278
+]
 - Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Failing/passing CI runs: [https://github.com/jaden-gyamfii/calc/actions/runs/50140658572/job/154611917326?pr=5]
+- CI diagnosis: [event - pull request, runner - linux, job - tests, failed step - Run the tests, useful log message - test_unknown() Failed error was FAILED test_calculator.py::test_unknown - NotImplementedError: Complete process_calculation for the coursework]
+- Cause and implementation fix: [Cause: process_calculation is a placeholder and it raised NotImplementations Error instead of validating inputs]
 
 ## 3. Repeatable checks and local hook
 
@@ -47,11 +48,11 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs: [python3 batch_runner.py data/normal.csv evidence/normal_out.csv, python3 batch_runner.py data/mixed.csv evidnece/mixed_out.csv > mixed_out.txt]
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Mixed-run interpretation: [summary- 8 records 4 succeeded 4 failed, one error- Record 2: DIVISION_BY_ZERO]
+- Python version and Docker environment: [Python 3.12.3]
 
 ## 5. Container checks in CI during development
 
