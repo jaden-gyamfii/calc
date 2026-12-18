@@ -22,3 +22,12 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
         run: python -m pytest -v
+     
+      - name: Build Docker image
+        run: docker build -t calculator:ci .
+
+      - name: Run container smoke batch
+        run: docker run --rm -v "${{ github.workspace }}:/work" calculator:ci /work/smoke/smoke_input.csv /work/smoke/smoke_actual.csv
+
+      - name: Verify smoke batch output
+        run: python3 smoke_check.py smoke/smoke_actual.csv smoke/smoke_expected.csv
