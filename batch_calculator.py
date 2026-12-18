@@ -29,9 +29,6 @@ def process_calculation(operation, a_text, b_text):
         else:
             return ("OK", divide(float(a), float(b)), None)
         
-
-    raise NotImplementedError("Complete process_calculation for the coursework")
-
 def Valid(num):
     try:
         float(num)
